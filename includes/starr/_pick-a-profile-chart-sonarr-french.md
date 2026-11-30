@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041-->
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": false, "htmlLabels": true, "curve": "basis", "nodeSpacing": 80, "rankSpacing": 110, "padding": 20}, "themeVariables": {"fontSize": "22px"}}}%%
+%%{init: {"flowchart": {"useMaxWidth": false, "htmlLabels": true, "curve": "basis", "nodeSpacing": 80, "rankSpacing": 110, "padding": 20}, "themeVariables": {"fontSize": "22px", "fontFamily": "Noto Sans, sans-serif"}}}%%
 flowchart TD
     START(["Start: pick a [French] Sonarr profile"]) --> VAR{"<span style='color:#1f2937'>Audio variant?</span>"}
 

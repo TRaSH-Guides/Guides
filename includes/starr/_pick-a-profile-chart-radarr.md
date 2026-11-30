@@ -1,6 +1,6 @@
 <!-- markdownlint-disable MD041-->
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": false, "htmlLabels": true, "curve": "basis", "nodeSpacing": 80, "rankSpacing": 110, "padding": 20}, "themeVariables": {"fontSize": "22px"}}}%%
+%%{init: {"flowchart": {"useMaxWidth": false, "htmlLabels": true, "curve": "basis", "nodeSpacing": 80, "rankSpacing": 110, "padding": 20}, "themeVariables": {"fontSize": "22px", "fontFamily": "Noto Sans, sans-serif"}}}%%
 flowchart TD
     START([Start: pick a Radarr profile]) --> KIND{"<span style='color:#1f2937'>Audience?</span>"}
     KIND -->|Standard movie library| RES{"<span style='color:#1f2937'>Display + player<br/>resolution?</span>"}
