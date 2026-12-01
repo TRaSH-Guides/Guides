@@ -6,6 +6,9 @@ function setMediaPlayersExpanded(wrapper, expanded) {
   wrapper.classList.toggle("media-players--expanded", expanded);
   button.textContent = expanded ? "Close" : "Expand table";
   button.setAttribute("aria-expanded", String(expanded));
+  if (!expanded && location.hash === mediaPlayersExpandedHash) {
+    history.replaceState(null, "", location.pathname + location.search);
+  }
 }
 
 // Registered once: document$ fires again on every instant navigation
@@ -50,7 +53,11 @@ document$.subscribe(function () {
   actions.className = "media-players__actions";
   actions.append(button, newTab);
   wrapper.prepend(actions);
-  setMediaPlayersExpanded(wrapper, location.hash === mediaPlayersExpandedHash);
+  const openExpanded = location.hash === mediaPlayersExpandedHash;
+  setMediaPlayersExpanded(wrapper, openExpanded);
+  if (openExpanded) {
+    button.focus();
+  }
 
   button.addEventListener("click", function () {
     setMediaPlayersExpanded(wrapper, !wrapper.classList.contains("media-players--expanded"));
