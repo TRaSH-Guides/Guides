@@ -36,7 +36,7 @@ hide:
 | SHIELD Android TV (2019) (Pro)[^shield-pro-plex-tested] | Plex for Android (TV) | :white_check_mark: | :white_check_mark:[^shield-pro-plex-dv-p7] | :white_check_mark: | | | :white_check_mark: | :x:[^hdr10-fallback] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | |
 | SHIELD Android TV (2019) (Pro)[^shield-pro-pkc-tested] | PlexKodiConnect | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | :white_check_mark: | :x:[^hdr10-fallback] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | |
 | Ugoos AM6B+[^ugoos-notes] | Kodi (PM4K) | :white_check_mark: | :white_check_mark:[^dv-p7-fel-mel] | :white_check_mark: | :white_check_mark:[^dv-p7-fel-mel] | :white_check_mark:[^dv-p7-fel-mel] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | |
-| Zidoo/Z9X PRO[^zidoo-tested] | plex2zidoo (PM4K) | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | :white_check_mark: | :white_check_mark: | :white_check_mark:[^zidoo-edid] | :white_check_mark:[^zidoo-edid] | :white_check_mark: | :white_check_mark:[^zidoo-edid] | :white_check_mark:[^zidoo-edid] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | |
+| Zidoo/Z9X PRO[^zidoo-tested] | plex2zidoo (PM4K) | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | :white_check_mark: | :white_check_mark: | :white_check_mark:[^zidoo-edid][^zidoo-audio-retest] | :white_check_mark:[^zidoo-edid] | :white_check_mark:[^zidoo-audio-retest] | :white_check_mark:[^zidoo-edid] | :white_check_mark:[^zidoo-edid] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark:[^zidoo-audio-retest] | :white_check_mark: | | | |
 
 </div>
 
@@ -114,13 +114,14 @@ hide:
 [^ugoos-notes]: Supports Dolby Vision including FEL and 3D on CoreELEC -ng. They can decode 24fps VC-1 content using a software decoding. Somewhat faster than S905X4-J devices, but more expensive and lack hardware support for AV1. CoreELEC can be installed on the emmc and HS400 enabled which greatly reduces boot time and speeds up the interface making it feel significantly faster than the S905X4.
 
     If you want the best media box to only run CoreELEC, then the Ugoos AM6B+ is the best box with its faster processor and the ability to install CoreELEC to the emmc with HS400, but it runs an older version of Android and sacrifices support for certified apps including Netflix and AV1. However, only the Ugoos AM6B+ can fully replace a disc-based player.
-[^zidoo-tested]: Test results provided by: Chris.dc<br>
+[^zidoo-tested]: Video results provided by: Chris.dc<br>
     Date of Test: April 2024<br>
-    Test Result Provided by: ANIMATEK<br>
+    Audio results provided by: ANIMATEK<br>
     Test Result: <https://discord.com/channels/492590071455940612/1228243671200043018><br>
     Date of Test: April 2024
 [^zidoo-edid]: There are special considerations, where the audio setup will modify the EDID profile that gets sent from the TV to the Zidoo, cutting some framerate/resolution combinations. In some cases this leads to a frame or two skipping every now and then, because the framerate of the video didn't match the TV.<br>
     See this thread on how to get the best EDID for your setup (even if this is not an issue for you, as there are other benefits): <https://forum.zidoo.tv/index.php?threads/edid-thread-rtd1619bpd-players.96829/>
+[^zidoo-audio-retest]: In the audio test, the soundbar didn't show the expected format for this file. The tester thinks pausing the video while checking caused this, but hasn't retested yet.
 
 *[DV P5]: DV Profile 5. This is what comes with WEB-DL Dolby Vision releases without HDR10 fallback. (Incompatible devices will playback with blown out pinks and greens)
 *[DV P7]: DV Profile 7. This is what comes with UHD Bluray Remuxes and UHD BluRay releases. These files will play on an Nvidia Shield Pro (2019), but on most other players will revert to the HDR10 fallback.

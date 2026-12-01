@@ -40,6 +40,10 @@
 .md-typeset .media-players table:not([class]) td:nth-child(n + 3) sup:has(+ sup) {
   width: auto;
 }
+/* Separates adjacent footnote numbers, or they read as one */
+.md-typeset .media-players table:not([class]) sup:has(+ sup)::after {
+  content: ",";
+}
 /* Material's hover color is see-through, which shows cells scrolled under the sticky ones */
 .md-typeset .media-players table:not([class]) tbody tr:hover > td {
   background-color: var(--md-default-bg-color);
