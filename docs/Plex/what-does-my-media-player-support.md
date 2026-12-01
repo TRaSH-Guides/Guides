@@ -63,7 +63,7 @@ Overall, audio passthrough is the ideal way to send audio from your media server
 
 ## Link to tested Media Player Devices
 
-[Tested Media Players](tested-media-players.md)
+[Tested Media Players](/Plex/tested-media-players/)
 
 !!! info "A lot of results have a note added that provides extra information, such as fallback HDR or audio formats, as well as other information that we've gathered from several sources."
 
