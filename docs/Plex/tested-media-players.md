@@ -20,8 +20,8 @@ hide:
 | Device | Player/Product | DV P5 | DV P7 | DV P8 | FEL | MEL | HDR10 | <abbr title="HDR10+ content backward compatible with non-HDR10+ TVs/Devices. HDR10+ metadata is ignored by devices that do not support the format and video is played back in HDR10.">HDR10+</abbr> | TrueHD<br>ATMOS | DTS X | DD+<br>ATMOS | TrueHD | DTS-HD<br>MA | FLAC/PCM | DD+/E-AC3 | DTS | AAC | DD/AC3 | Hi10 | ASS/SSA | PGS |
 | --- | --- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | AFTKM (Amazon Fire TV Stick 4K (Gen 2))[^firestick-tested] | Plex for Android (TV) | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | :white_check_mark: | :white_check_mark:[^firestick-hdr10plus] | :white_check_mark: | :x:[^firestick-dts] | :white_check_mark: | :white_check_mark: | :x:[^firestick-dts] | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: | | | |
-| Apple TV (4K)[^atv4k-tested] | Plex for Apple TV | :white_check_mark: | :x:[^atv-dv-profile] | :x:[^atv-dv-profile] | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :x:[^atv-ddp-atmos-pcm] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
-| Apple TV (4K)[^atv4k-tested] | Infuse | :white_check_mark: | :x:[^atv-infuse-p7] | :white_check_mark: | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :white_check_mark: | :x:[^decodes-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
+| Apple TV (4K)[^atv4k-tested] | Plex for Apple TV | :x:[^atv-plex-dv-p5] | :x:[^atv-dv-profile] | :x:[^atv-dv-profile] | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :x:[^atv-ddp-atmos-pcm] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^atv-plex-eac3] | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
+| Apple TV (4K)[^atv4k-tested] | Infuse | :white_check_mark: | :x:[^atv-infuse-p7] | :white_check_mark: | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | :x:[^decodes-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
 | Apple TV (4K) 2nd Gen | Plex for Apple TV | :white_check_mark: | :x:[^atv-dv-profile] | :x:[^atv-dv-profile] | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :x:[^atv-ddp-atmos-pcm] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :white_check_mark: | :white_check_mark: | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
 | Apple TV (4K) 2nd Gen | Infuse | :white_check_mark: | :x:[^atv-infuse-p7] | :white_check_mark: | | | :white_check_mark: | :x:[^hdr10-fallback] | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :x:[^infuse-lpcm] | :x:[^infuse-lpcm] | :white_check_mark: | :white_check_mark: | :x:[^decodes-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
 | Apple TV (4K) 3rd Gen | Plex for Apple TV | :white_check_mark: | :x:[^atv-dv-profile] | :x:[^atv-dv-profile] | | | :white_check_mark: | :white_check_mark:[^atv3-hdr10plus] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :x:[^atv-ddp-atmos-pcm] | :x:[^atv-truehd-opus] | :x:[^dts-core-lpcm] | :white_check_mark: | :white_check_mark: | :x:[^dts-core-lpcm] | :white_check_mark: | :x:[^decodes-lpcm] | | | |
@@ -53,6 +53,7 @@ hide:
 
     other sources:<br>
     Infuse forum, and several other sources like reddit and plex forum
+[^atv-plex-dv-p5]: In the test, the TV switched to Dolby Vision, but playback never started. Plex direct streamed the file and changed the container from MKV to MP4. Infuse played the same file.
 [^atv-dv-profile]: Doesn't support this Dolby Vision profile, according to several sources including the Infuse forum. They mention that it actually falls back to HDR10, but your TV will trigger Dolby Vision (DV). This is often referred to as fake DV.<br>
     Fake DV = Triggers DV on your devices but you're actually playing the HDR10 base layer.
 
@@ -61,6 +62,7 @@ hide:
 [^atv-truehd-opus]: TrueHD is transcoded to Opus/FLAC (Atmos metadata is discarded)
 [^dts-core-lpcm]: Decodes DTS Core to LPCM
 [^atv-ddp-atmos-pcm]: Decodes to PCM (Atmos metadata is discarded)
+[^atv-plex-eac3]: Plex direct plays it, but the Apple TV decodes it to LPCM. In the test, an E-AC3 7.1 file reached the AVR as PCM 5.1.
 [^decodes-lpcm]: Decodes to LPCM
 [^atv-infuse-p7]: The Apple TV doesn't support Profile 7, according to several sources including the Infuse forum. They mention that it actually falls back to HDR10
 [^infuse-lpcm]: Audio is converted losslessly to LPCM, but spatial metadata (i.e. Atmos or DTS:X) is discarded. No audio fidelity loss compared to source audio.
