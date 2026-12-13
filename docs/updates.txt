@@ -1,3 +1,8 @@
+# 2026-12-13 12:09
+- [feat(starr): updated sonarr/radarr upscale CF to include AIUP and AIUPS](https://github.com/TRaSH-Guides/Guides/pull/2958)
+- [feat(plex): Add the Tested Media Players table page](https://github.com/TRaSH-Guides/Guides/pull/2947)
+- [feat(radarr): Add ATELiER to UHD Bluray Tier 01](https://github.com/TRaSH-Guides/Guides/pull/2957)
+
 # 2026-11-22 05:38
 - [feat(starr): Deprecated the `Wrong Language` CF since it duplicates `Language: Not Original`](https://github.com/TRaSH-Guides/Guides/pull/2945)
 - [feat(guide-sync): Improve the description of the optional Accessibility Group](https://github.com/TRaSH-Guides/Guides/pull/2944)
