@@ -91,7 +91,7 @@ jobs:
       - name: Add the report to the table
         id: apply
         run: |
-          gh issue view "$ISSUE" --json body,author,createdAt,state > "$RUNNER_TEMP/issue.json"
+          gh issue view "$ISSUE" --json body,author,createdAt,state,labels > "$RUNNER_TEMP/issue.json"
           if [[ $(jq -r .state "$RUNNER_TEMP/issue.json") != OPEN ]]; then
             echo "status=skipped" >> "$GITHUB_OUTPUT"
             branch="$BRANCH_PREFIX$ISSUE"
@@ -110,6 +110,9 @@ jobs:
           jq -r .body "$RUNNER_TEMP/issue.json" > "$RUNNER_TEMP/body.md"
           author=$(jq -r .author.login "$RUNNER_TEMP/issue.json")
           created=$(jq -r .createdAt "$RUNNER_TEMP/issue.json")
+          # Only a report from a member, collaborator or past contributor opens a ready pull request; others open a draft
+          assoc=$(gh api "repos/$GH_REPO/issues/$ISSUE" --jq .author_association)
+          case "$assoc" in OWNER|MEMBER|COLLABORATOR|CONTRIBUTOR) draft=false ;; *) draft=true ;; esac
           if ! python scripts/media-player-report.py apply docs/Plex/tested-media-players.md --body "$RUNNER_TEMP/body.md" \
             --issue "$ISSUE" --author "$author" --created "$created" --repo "$GITHUB_REPOSITORY" > "$RUNNER_TEMP/result.json"; then
             cat "$RUNNER_TEMP/result.json"
@@ -119,17 +122,24 @@ jobs:
           {
             echo "status=$(jq -r .status "$RUNNER_TEMP/result.json")"
             echo "title=$(jq -r '.title // ""' "$RUNNER_TEMP/result.json")"
+            echo "draft=$draft"
             echo "summary<<$delimiter"
             jq -r .summary "$RUNNER_TEMP/result.json"
             echo "$delimiter"
           } >> "$GITHUB_OUTPUT"
 
-      # The form only applies its label once the label exists
+      # The form adds the label only once it exists. An invalid report loses it, so a table push doesn't rebuild it
       - name: Label the issue
         if: ${{ !cancelled() && steps.apply.outputs.status != 'skipped' }}
+        env:
+          STATUS: ${{ steps.apply.outputs.status }}
         run: |
-          gh label create "$LABEL" --color 0e8a16 --description "Results for the Tested Media Players table" 2>/dev/null || true
-          gh issue edit "$ISSUE" --add-label "$LABEL"
+          if [[ "$STATUS" != invalid ]]; then
+            gh label create "$LABEL" --color 0e8a16 --description "Results for the Tested Media Players table" 2>/dev/null || true
+            gh issue edit "$ISSUE" --add-label "$LABEL"
+          elif jq -e --arg label "$LABEL" 'any(.labels[]; .name == $label)' "$RUNNER_TEMP/issue.json" > /dev/null; then
+            gh issue edit "$ISSUE" --remove-label "$LABEL"
+          fi
 
       - name: Check the table
         if: steps.apply.outputs.status == 'changed'
@@ -147,6 +157,7 @@ jobs:
           author: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
           add-paths: docs/Plex/tested-media-players.md
           delete-branch: true
+          draft: ${{ steps.apply.outputs.draft }}
           body: |
             ${{ steps.apply.outputs.summary }}
 

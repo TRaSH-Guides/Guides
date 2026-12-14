@@ -37,6 +37,7 @@ case "$1 $2" in
     "issue view") source=$GH_ISSUE ;;
     "issue list") source=$GH_ISSUES ;;
     "pr list") source=$GH_PRS ;;
+    api\ repos/*/issues/*) source=$GH_API_ISSUE ;;
     api\ *) [[ -n "$expr" ]] && source=$GH_COMMENTS ;;
 esac
 [[ -n "$source" ]] || exit 0
@@ -49,6 +50,7 @@ ISSUE = {
     "body": f"### Device\n\nTest Box\n\n### Player/Product\n\nTest Player\n\n### Discord thread\n\n{THREAD}\n\n### DV P5\n\n✅ Yes\n",
     "createdAt": "2026-11-24T03:00:00Z",
     "state": "OPEN",
+    "labels": [],
 }
 MARKER = "<!-- media-player-report -->"
 COMMENTS = [
@@ -99,7 +101,8 @@ class WorkflowStep(unittest.TestCase):
         return found
 
     def calls(self):
-        return (self.dir / "gh.log").read_text(encoding="utf-8").splitlines()
+        log = self.dir / "gh.log"
+        return log.read_text(encoding="utf-8").splitlines() if log.exists() else []
 
 
 class ListStep(WorkflowStep):
@@ -128,6 +131,7 @@ class ApplyStep(WorkflowStep):
         self.table = self.dir / "docs" / "Plex" / "tested-media-players.md"
         self.table.parent.mkdir(parents=True)
         self.table.write_text(TABLE, encoding="utf-8")
+        self.answer("api_issue", {"author_association": "NONE"})
 
     def apply(self, **changes):
         self.answer("issue", {**ISSUE, **changes})
@@ -136,10 +140,24 @@ class ApplyStep(WorkflowStep):
     def test_an_open_report_is_added(self):
         self.assertEqual(self.apply().returncode, 0)
         self.assertEqual(self.outputs(), {
-            "status": "changed", "title": "feat(plex): Add test results for Test Box with Test Player",
+            "status": "changed", "title": "feat(plex): Add test results for Test Box with Test Player", "draft": "true",
             "summary": "- Adds a row for **Test Box** with **Test Player**.\n- Adds DV P5 ✅.",
         })
         self.assertIn("\n| Test Box[^report-7-tested] | Test Player | :white_check_mark: |", self.table.read_text(encoding="utf-8"))
+
+    def test_only_a_report_from_a_contributor_opens_a_ready_pull_request(self):
+        for association, draft in (
+            ("OWNER", "false"), ("MEMBER", "false"), ("COLLABORATOR", "false"), ("CONTRIBUTOR", "false"),
+            ("FIRST_TIME_CONTRIBUTOR", "true"), ("FIRST_TIMER", "true"), ("NONE", "true"),
+        ):
+            with self.subTest(association):
+                self.table.write_text(TABLE, encoding="utf-8")
+                self.answer("api_issue", {"author_association": association})
+                self.assertEqual(self.apply().returncode, 0)
+                self.assertEqual(self.outputs()["draft"], draft)
+                self.assertIn("api repos/TRaSH-Guides/Guides/issues/7 --jq .author_association", self.calls())
+        step = next(step for step in WORKFLOW["jobs"]["report"]["steps"] if step.get("id") == "pr")
+        self.assertEqual(step["with"]["draft"], "${{ steps.apply.outputs.draft }}")
 
     def test_another_kind_of_issue_is_skipped(self):
         for changes in ({"body": "How do I set up Plex?"}, {"body": None}):
@@ -173,8 +191,29 @@ class ApplyStep(WorkflowStep):
                 self.answer("prs", prs)
                 result = self.apply(state="CLOSED")
                 self.assertEqual((result.returncode, result.stdout, self.outputs()), (0, "", {"status": "skipped"}))
-                self.assertEqual(self.calls(), ["issue view 7 --json body,author,createdAt,state", *expected])
+                self.assertEqual(self.calls(), ["issue view 7 --json body,author,createdAt,state,labels", *expected])
                 self.assertEqual(self.table.read_text(encoding="utf-8"), TABLE)
+
+
+class LabelStep(WorkflowStep):
+    def label(self, status, labels):
+        (self.dir / "issue.json").write_text(json.dumps({**ISSUE, "labels": [{"name": name} for name in labels]}), encoding="utf-8")
+        self.assertEqual(self.run_step("report", "Label the issue", STATUS=status).returncode, 0)
+        return self.calls()
+
+    def test_a_report_keeps_the_label_and_an_invalid_one_loses_it(self):
+        label = WORKFLOW["env"]["LABEL"]
+        added = [f"label create {label} --color 0e8a16 --description Results for the Tested Media Players table", f"issue edit 7 --add-label {label}"]
+        for status, labels, expected in (
+            ("changed", [], added),
+            ("unchanged", [label], added),
+            ("in-table", [label], added),
+            ("", [], added),
+            ("invalid", ["Other", label], [f"issue edit 7 --remove-label {label}"]),
+            ("invalid", ["Other"], []),
+        ):
+            with self.subTest(status=status, labels=labels):
+                self.assertEqual(self.label(status, labels), expected)
 
 
 class CommentStep(WorkflowStep):
