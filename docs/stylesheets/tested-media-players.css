@@ -36,13 +36,34 @@
   display: inline-block;
   width: 0;
 }
-/* With several numbers, only the last takes no width, so they don't overlap */
+/* Without tested-media-players.js, only the last of several numbers takes no width, so they don't overlap */
 .md-typeset .media-players table:not([class]) td:nth-child(n + 3) sup:has(+ sup) {
   width: auto;
+}
+/* tested-media-players.js puts several numbers in one zero-width box, two to a line, so the icon stays centred */
+.md-typeset .media-players table:not([class]) td:nth-child(n + 3) .media-players__notes {
+  display: inline-grid;
+  grid-template-columns: repeat(2, auto);
+  justify-content: start;
+  width: 0;
+  vertical-align: text-top;
+  line-height: 1;
+  text-align: left;
+}
+.md-typeset .media-players table:not([class]) td:nth-child(n + 3) .media-players__notes sup {
+  width: auto;
+  line-height: 1.05;
+}
+.md-typeset .media-players table:not([class]) td:nth-child(n + 3):has(> .media-players__notes) {
+  min-width: 5.6em;
 }
 /* Separates adjacent footnote numbers, or they read as one */
 .md-typeset .media-players table:not([class]) sup:has(+ sup)::after {
   content: ",";
+}
+/* In the box, only the first number on each line needs one */
+.md-typeset .media-players table:not([class]) .media-players__notes sup:nth-child(even)::after {
+  content: none;
 }
 /* Material's hover color is see-through, which shows cells scrolled under the sticky ones */
 .md-typeset .media-players table:not([class]) tbody tr:hover > td {

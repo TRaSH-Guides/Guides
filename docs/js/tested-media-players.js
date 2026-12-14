@@ -36,6 +36,17 @@ document$.subscribe(function () {
     return;
   }
 
+  // Several footnote numbers in one result cell share a zero-width box, see tested-media-players.css
+  for (const cell of wrapper.querySelectorAll("tbody td:nth-child(n + 3)")) {
+    const notes = cell.querySelectorAll(":scope > sup");
+    if (notes.length > 1) {
+      const box = document.createElement("span");
+      box.className = "media-players__notes";
+      notes[0].before(box);
+      box.append(...notes);
+    }
+  }
+
   const button = document.createElement("button");
   button.type = "button";
   button.className = "md-button media-players__toggle";
