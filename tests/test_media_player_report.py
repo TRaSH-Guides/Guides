@@ -137,6 +137,12 @@ class CheckTests(TableFile):
         self.assertEqual(code, 1)
         self.assertIn("line 27 isn't in the layout", out)
 
+    def test_rejects_rows_out_of_order(self):
+        self.table.write_text(TABLE.replace(f"{GAMMA}\n{ZETA}\n", f"{ZETA}\n{GAMMA}\n"))
+        self.assertEqual(self.run_script("check", self.table), (
+            1, f"::error file={self.table}::the row for Gamma Stick must come before Zeta TV, because rows are sorted by Device\n",
+        ))
+
     def test_rejects_a_renamed_column(self):
         self.table.write_text(TABLE.replace("| Hi10 |", "| Hi-10 |", 1))
         code, out = self.run_script("check", self.table)
@@ -201,12 +207,18 @@ class NewRowTests(TableFile):
         rows = [line for line in self.text().split("\n") if line.startswith("| ") and "---" not in line]
         self.assertEqual(rows[1], "| AAA Player[^report-7-tested] | Plex for Beta |" + " |" * 15 + " :white_check_mark: |" + " |" * 4)
 
-    def test_hints_a_near_miss_device_or_player(self):
+    def test_warns_of_a_near_miss_device_or_player(self):
         result = self.apply(issue({"DV P5": "✅ Yes"}, Device="alpha bx"))
-        self.assertIn("No row has this device yet, so this adds a new row. Did you mean **Alpha Box**?", result["summary"])
+        self.assertEqual(result["summary"], (
+            "> [!WARNING]\n> No row has this device yet, so this adds a new row. Did you mean **Alpha Box**?"
+            " If so, edit this issue and copy the name from the table.\n\n"
+            "- Adds a row for **alpha bx** with **Plex for Beta**.\n- Adds DV P5 ✅."
+        ))
         self.table.write_text(TABLE)
         result = self.apply(issue({"DV P5": "✅ Yes"}, **{"Device": "Alpha Box", "Player/Product": "Infuze"}), number=8)
-        self.assertIn("No row has this player/product yet, so this adds a new row. Did you mean **Infuse**?", result["summary"])
+        self.assertTrue(result["summary"].startswith(
+            "> [!WARNING]\n> No row has this player/product yet, so this adds a new row. Did you mean **Infuse**?"
+        ))
 
     def test_defaults_the_credit_to_the_author_and_issue_month(self):
         self.apply(issue({"PGS": "❌ No"}).replace("\n", "\r\n"))
@@ -229,6 +241,7 @@ class ExistingRowTests(TableFile):
         self.assertEqual(result["summary"], "\n".join([
             "- Updates the row for **Gamma Stick** with **Plex for Android (TV)**.",
             "- Adds FEL ✅, HDR10+ ✅.",
+            "- Replaces cells that had a note: HDR10+ ❔ (`untested`).",
             "- Already in the table: DTS ❌.",
             "- Left as they are, because the table has a different result: DV P5 (table ❌, report ✅). A maintainer can change these by hand.",
             "- Notes not added, because the table already has a result there: DV P5, DTS.",
@@ -244,9 +257,15 @@ class ExistingRowTests(TableFile):
         )
         self.assertEqual(self.run_script("check", self.table), (0, ""))
 
-    def test_removes_a_footnote_nothing_uses_any_more(self):
-        self.apply(issue({"DTS X": "✅ Yes"}, **{"Device": "Zeta TV", "Player/Product": "Plex for Zeta"}))
-        zeta = row("Zeta TV[^zeta-tested][^report-7-tested]", "Plex for Zeta", OK, OK, OK, "", "", OK, f"{UNKNOWN}[^untested]", OK, OK)
+    def test_removes_a_footnote_nothing_uses_any_more_and_says_so(self):
+        result = self.apply(issue({"HDR10+": "❌ No", "DTS X": "✅ Yes"}, **{"Device": "Zeta TV", "Player/Product": "Plex for Zeta"}))
+        self.assertEqual(result["summary"], "\n".join([
+            "- Updates the row for **Zeta TV** with **Plex for Zeta**.",
+            "- Adds HDR10+ ❌, DTS X ✅.",
+            "- Replaces cells that had a note: HDR10+ ❔ (`untested`), DTS X ❔ (`zeta-dtsx`).",
+            "- Removes notes that no other cell uses now: `zeta-dtsx`.",
+        ]))
+        zeta = row("Zeta TV[^zeta-tested][^report-7-tested]", "Plex for Zeta", OK, OK, OK, "", "", OK, NO, OK, OK)
         self.assertIn(f"\n{zeta}\n", self.text())
         self.assertNotIn("zeta-dtsx", self.text())
         self.assertIn("[^untested]: No result yet.\n", self.text())
@@ -263,6 +282,15 @@ class ExistingRowTests(TableFile):
         result = self.apply(issue({"MEL": "❌ No"}, **{"Device": "alpha box", "Player/Product": "Kodi"}), number=8)
         self.assertEqual(result["summary"], "- Adds a row for **Alpha Box** with **Kodi**.\n- Adds MEL ❌.")
         self.assertIn(f"{ALPHA_INFUSE}\n| Alpha Box[^report-8-tested] | Kodi |", self.text())
+
+    def test_matches_names_that_differ_in_spaces_or_punctuation_but_not_plus(self):
+        result = self.apply(issue({"MEL": "❌ No"}, **{"Device": "Gamma-Stick", "Player/Product": "Plex for Android TV"}))
+        self.assertEqual(result["summary"], "- Updates the row for **Gamma Stick** with **Plex for Android (TV)**.\n- Adds MEL ❌.")
+        self.assertEqual(self.text().count("| Gamma Stick"), 1)
+        self.table.write_text(TABLE)
+        result = self.apply(issue({"MEL": "❌ No"}, **{"Device": "Alpha Box+", "Player/Product": "Infuse"}), number=8)
+        self.assertIn("- Adds a row for **Alpha Box+** with **Infuse**.", result["summary"])
+        self.assertIn(f"{ALPHA_INFUSE}\n| Alpha Box+[^report-8-tested] | Infuse |", self.text())
 
     def test_changes_nothing_when_every_result_is_already_there(self):
         result = self.apply(issue({"DV P5": "✅ Yes"}, **{"Device": "Alpha Box", "Player/Product": "Infuse"}))
@@ -292,7 +320,7 @@ class InvalidReportTests(TableFile):
         self.assertEqual(result, {"status": "invalid", "summary": "\n".join([
             "- `### Screenshots' @someone 'x` isn't a field of the report form. Remove that line.",
             "- **Device note** must be one line.",
-            "- **Device** must be filled in with up to 80 letters, numbers, spaces and `( ) + . / & ' , -`.",
+            "- **Device** must be filled in with up to 80 letters, numbers, spaces and `( ) + . / & ' , -`, with no `++`.",
             "- **Discord thread** must link to your post on the TRaSH Guides Discord: `https://discord.com/channels/492590071455940612/...`",
             "- **Tested by** can be up to 40 letters, numbers, spaces and `. ' ( ) - _`.",
             "- **Date of test** must be a month and year, like `November 2026`.",
@@ -301,6 +329,20 @@ class InvalidReportTests(TableFile):
             "- **DV P7** has two notes. Keep one.",
             "- **AAC** has a note but no result. Set its result or remove the note.",
         ])})
+        self.assertEqual(self.text(), TABLE)
+
+    def test_rejects_key_markup_in_names_and_notes_over_300_characters(self):
+        long = "x" * 301
+        result = self.apply(issue(
+            {"AAC": "✅ Yes", "DTS": "✅ Yes"}, {"AAC": long, "DTS": "x" * 300},
+            **{"Player/Product": "Plex ++ctrl++", "Device note": long, "TV / AVR used": long},
+        ))
+        self.assertEqual(result["summary"], "\n".join([
+            "- **Device note** can be up to 300 characters.",
+            "- **TV / AVR used** can be up to 300 characters.",
+            "- **Player/Product** must be filled in with up to 80 letters, numbers, spaces and `( ) + . / & ' , -`, with no `++`.",
+            "- The **AAC** note can be up to 300 characters.",
+        ]))
         self.assertEqual(self.text(), TABLE)
 
     def test_needs_at_least_one_result(self):
