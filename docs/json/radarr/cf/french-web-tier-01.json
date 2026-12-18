@@ -39,6 +39,15 @@
       }
     },
     {
+      "name": "BYOR",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(BYOR)$"
+      }
+    },
+    {
       "name": "FCK",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
