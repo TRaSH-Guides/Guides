@@ -1,3 +1,8 @@
+# 2026-12-20 04:00
+- [feat(downloaders): Remove the SABnzbd scripts from the guide, since SABnzbd now supports this natively.](https://github.com/TRaSH-Guides/Guides/pull/2967)
+- [fix(plex): Keep the result icon centred when a cell has more than one footnote](https://github.com/TRaSH-Guides/Guides/pull/2961)
+- [fix(radarr): exclude Noir release group from Black and White Editions](https://github.com/TRaSH-Guides/Guides/pull/2960)
+
 # 2026-12-13 12:09
 - [feat(starr): updated sonarr/radarr upscale CF to include AIUP and AIUPS](https://github.com/TRaSH-Guides/Guides/pull/2958)
 - [feat(plex): Add the Tested Media Players table page](https://github.com/TRaSH-Guides/Guides/pull/2947)
