@@ -93,6 +93,15 @@
       }
     },
     {
+      "name": "WIND",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(WIND)$"
+      }
+    },
+    {
       "name": "YODA",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,

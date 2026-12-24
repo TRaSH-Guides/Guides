@@ -46,6 +46,15 @@
       }
     },
     {
+      "name": "WIND",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(WIND)$"
+      }
+    },
+    {
       "name": "2160p",
       "implementation": "ResolutionSpecification",
       "negate": false,
