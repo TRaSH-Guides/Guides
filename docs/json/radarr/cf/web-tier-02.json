@@ -10,6 +10,15 @@
   "includeCustomFormatWhenRenaming": false,
   "specifications": [
     {
+      "name": "CHORTLE",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(CHORTLE)$"
+      }
+    },
+    {
       "name": "dB",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
