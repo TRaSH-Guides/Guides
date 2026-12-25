@@ -493,7 +493,7 @@ The per-app decision charts (`includes/starr/_pick-a-profile-chart-{radarr,sonar
 - `_pick-a-profile-chart-radarr-german.md` / `_pick-a-profile-chart-sonarr-german.md` — German profiles only.
 - `_pick-a-profile-chart-radarr-french.md` / `_pick-a-profile-chart-sonarr-french.md` — French profiles only.
 
-Each chart has a wrapper include (`how-to-pick-a-profile-flowchart-*.md`) that adds a collapsed (`???`) admonition + an "Open in full-size view" button. The standalone `docs/{Radarr,Sonarr}/pick-a-profile-flowchart*.md` pages render the same chart at full viewport width.
+Each chart has a wrapper include (`how-to-pick-a-profile-flowchart-*.md`) that adds an "Open this flowchart in a full-size view" button to the guide page. The chart itself renders only on the standalone `docs/{Radarr,Sonarr}/pick-a-profile-flowchart*.md` pages, at full viewport width.
 
 When you add or rename a quality profile, also update the matching chart so every leaf node remains a real profile.
 
