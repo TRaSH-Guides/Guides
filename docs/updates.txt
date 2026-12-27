@@ -1,3 +1,6 @@
+# 2026-12-27 04:47
+- [feat(radarr): Add CHORTLE to WEB Tier 02](https://github.com/TRaSH-Guides/Guides/pull/2968)
+
 # 2026-12-20 04:00
 - [feat(downloaders): Remove the SABnzbd scripts from the guide, since SABnzbd now supports this natively.](https://github.com/TRaSH-Guides/Guides/pull/2967)
 - [fix(plex): Keep the result icon centred when a cell has more than one footnote](https://github.com/TRaSH-Guides/Guides/pull/2961)
