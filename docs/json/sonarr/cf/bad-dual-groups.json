@@ -218,6 +218,15 @@
       }
     },
     {
+      "name": "RMZ",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(RMZ)$"
+      }
+    },
+    {
       "name": "SiGLA",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
