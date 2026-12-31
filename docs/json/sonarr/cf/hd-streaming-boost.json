@@ -98,12 +98,21 @@
       }
     },
     {
-      "name": "HD Resolutions",
-      "implementation": "ReleaseTitleSpecification",
+      "name": "720p",
+      "implementation": "ResolutionSpecification",
       "negate": false,
-      "required": true,
+      "required": false,
       "fields": {
-        "value": "\\b(720p|1080p)\\b"
+        "value": 720
+      }
+    },
+    {
+      "name": "1080p",
+      "implementation": "ResolutionSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": 1080
       }
     },
     {
