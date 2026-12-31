@@ -1,11 +1,39 @@
 {
   "trash_id": "43b3cf48cb385cd3eac608ee6bca7f09",
   "trash_scores": {
-    "default": 75
+    "default": 75,
+    "sqp-tv": 5
   },
   "name": "UHD Streaming Boost",
   "includeCustomFormatWhenRenaming": false,
   "specifications": [
+    {
+      "name": "Amazon",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(amzn|amazon(hd)?)\\b"
+      }
+    },
+    {
+      "name": "Apple TV",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(ATV)\\b"
+      }
+    },
+    {
+      "name": "Apple TV+",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(atvp|aptv|Apple TV\\+)\\b"
+      }
+    },
     {
       "name": "Disney+",
       "implementation": "ReleaseTitleSpecification",
@@ -13,6 +41,15 @@
       "required": false,
       "fields": {
         "value": "\\b(dsnp|dsny|disney|Disney\\+)\\b"
+      }
+    },
+    {
+      "name": "HBO",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(hbo)(?![ ._-]max)\\b(?=[ ._-]web[ ._-]?(dl|rip)\\b)"
       }
     },
     {
@@ -25,6 +62,15 @@
       }
     },
     {
+      "name": "HBO Rename",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\[(HBO)\\b|\\b(HBO)\\]"
+      }
+    },
+    {
       "name": "HMAX Rename",
       "implementation": "ReleaseTitleSpecification",
       "negate": false,
@@ -34,12 +80,57 @@
       }
     },
     {
+      "name": "iT Rename",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\[(iT)(?![+])\\b|\\b(?<![+])(iT)\\]"
+      }
+    },
+    {
+      "name": "iTunes",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b(it|itunes)\\b(?=[ ._-]web[ ._-]?(dl|rip)\\b)"
+      }
+    },
+    {
+      "name": "Max",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\b((?<!hbo[ ._-])max)\\b(?=[ ._-]web[ ._-]?(dl|rip)\\b)"
+      }
+    },
+    {
+      "name": "MAX Rename",
+      "implementation": "ReleaseTitleSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "\\[(MAX)\\b|\\b(MAX)\\]"
+      }
+    },
+    {
       "name": "Netflix",
       "implementation": "ReleaseTitleSpecification",
       "negate": false,
       "required": false,
       "fields": {
         "value": "\\b(nf|netflix(u?hd)?)\\b"
+      }
+    },
+    {
+      "name": "2160p",
+      "implementation": "ResolutionSpecification",
+      "negate": false,
+      "required": true,
+      "fields": {
+        "value": 2160
       }
     },
     {
@@ -58,15 +149,6 @@
       "required": false,
       "fields": {
         "value": 4
-      }
-    },
-    {
-      "name": "2160p",
-      "implementation": "ResolutionSpecification",
-      "negate": false,
-      "required": true,
-      "fields": {
-        "value": 2160
       }
     }
   ]
