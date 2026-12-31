@@ -66,6 +66,15 @@
       }
     },
     {
+      "name": "PTer",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(PTer)$"
+      }
+    },
+    {
       "name": "RandomBytes",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
