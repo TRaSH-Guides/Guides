@@ -1,0 +1,28 @@
+{
+  "trash_id": "d75c9060feb85bd3c9c20545728de528",
+  "trash_scores": {
+    "sqp-tv": 75
+  },
+  "name": "WEBDL Boost",
+  "includeCustomFormatWhenRenaming": false,
+  "specifications": [
+    {
+      "name": "WEBRIP",
+      "implementation": "SourceSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": 4
+      }
+    },
+    {
+      "name": "WEBDL",
+      "implementation": "SourceSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": 3
+      }
+    }
+  ]
+}
