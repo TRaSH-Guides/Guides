@@ -92,6 +92,15 @@
       }
     },
     {
+      "name": "EMUWAREZ",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(EMUWAREZ)$"
+      }
+    },
+    {
       "name": "EniaHD",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
@@ -224,6 +233,15 @@
       "required": false,
       "fields": {
         "value": "^(RMZ)$"
+      }
+    },
+    {
+      "name": "sh4down",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(sh4down)$"
       }
     },
     {

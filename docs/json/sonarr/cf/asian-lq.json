@@ -25,6 +25,15 @@
       }
     },
     {
+      "name": "M4gN3T0",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(M4gN3T0)$"
+      }
+    },
+    {
       "name": "MagicStar",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
@@ -40,6 +49,15 @@
       "required": false,
       "fields": {
         "value": "^(NEXT)$"
+      }
+    },
+    {
+      "name": "OLDGUYS",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(OLDGUYS)$"
       }
     },
     {
