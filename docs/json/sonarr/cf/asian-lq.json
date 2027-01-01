@@ -43,6 +43,15 @@
       }
     },
     {
+      "name": "OLDGUYS",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(OLDGUYS)$"
+      }
+    },
+    {
       "name": "Taengoo",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
