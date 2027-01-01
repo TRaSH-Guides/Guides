@@ -227,6 +227,15 @@
       }
     },
     {
+      "name": "sh4down",
+      "implementation": "ReleaseGroupSpecification",
+      "negate": false,
+      "required": false,
+      "fields": {
+        "value": "^(sh4down)$"
+      }
+    },
+    {
       "name": "SiGLA",
       "implementation": "ReleaseGroupSpecification",
       "negate": false,
